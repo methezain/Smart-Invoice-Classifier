@@ -1,0 +1,68 @@
+# Invoice Categorizer — Configuration
+
+data:
+  raw_path: "data/raw/subeikt_docs.json"
+  labelled_path: "data/processed/labelled_data.json"
+  train_path: "data/processed/train.csv"
+  val_path: "data/processed/val.csv"
+  test_path: "data/processed/test.csv"
+  test_size: 0.15
+  val_size: 0.10
+  random_state: 101
+
+features:
+  numerical:
+    - totalAmount
+    - amountToPay
+    - netValue
+    - vatValue
+    - grossValue
+    - currencyValue
+    - warehouseValue
+    - warehouseValueReceived
+    - warehouseValueIssued
+    - paidCashAmount
+    - paidTransferAmount
+    - paidCardAmount
+    - cashAmount
+    - cardAmount
+    - amountToBePaid
+    - creditAmount
+    - vatPercentage
+    - currencyRate
+    - returnedOperationValue
+    - issuedOperationValue
+  categorical:
+    - type
+    - subType
+    - currency
+    - paymentMethodId
+    - warehouseId
+    - vatTransactionType
+    - shippingStartCountryId
+    - consumerCountryId
+    - buyerIdentificationNumberType
+  derived:
+    - has_related_document
+    - has_original_number
+    - has_remarks
+    - paid_ratio
+    - is_foreign_currency
+
+training:
+  model_type: "random_forest"
+  hyperparameters:
+    random_forest:
+      n_estimators: 50
+      max_depth: 10
+      min_samples_split: 5
+      min_samples_leaf: 2
+      class_weight: "balanced"
+      random_state: 101
+      n_jobs: -1
+
+model:
+  artifacts_dir: "models"
+  model_filename: "invoice_classifier.joblib"
+  label_encoder_filename: "label_encoder.joblib"
+  metrics_filename: "metrics.json"
